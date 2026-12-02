@@ -17,7 +17,7 @@ The visualizer focuses on clarity and user experience. Users can choose an algor
 ## Features
 
 - Interactive sorting visualization
-- Multiple algorithm selection support
+- Three algorithms to choose from: Bubble Sort, Merge Sort, and Quick Sort
 - Adjustable array size
 - Adjustable animation speed
 - Play and pause controls
@@ -29,10 +29,11 @@ The visualizer focuses on clarity and user experience. Users can choose an algor
 
 ## Tech Stack
 
-- **React**
+- **React** with **React Router**
 - **TypeScript**
 - **CSS**
-- **JavaScript runtime and package manager**: npm, yarn, or pnpm
+- **Vite** for development and builds
+- **Netlify** for hosting
 
 ## Why I Built It
 
