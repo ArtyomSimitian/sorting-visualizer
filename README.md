@@ -61,6 +61,8 @@ At a high level, the app:
 
 The visualization is designed to make algorithm behavior easier to follow by clearly separating inactive elements from active comparisons and completed positions.
 
+Each algorithm lives in `src/algorithms.ts` as a generator that yields steps (`compare`, `swap`, `overwrite`, `markSorted`). The UI never reads the algorithm's internal array. It only replays those steps on the bars, so the steps by themselves have to produce a correctly sorted result.
+
 ## Local Development
 
 ```bash
@@ -78,3 +80,15 @@ To build for production:
 npm run build
 npm run preview
 ```
+
+## Testing
+
+The tests use [Vitest](https://vitest.dev). They replay each algorithm's steps the same way the visualizer does and check that the result is sorted and that every bar ends up marked as sorted. They cover edge cases (empty, single value, already sorted, reversed, duplicates) and random arrays at every size the UI allows.
+
+```bash
+npm test           # run the test suite
+npm run lint       # ESLint
+npm run typecheck  # TypeScript
+```
+
+GitHub Actions runs lint, type checking, tests, and a production build on every push to `master` and on pull requests.
