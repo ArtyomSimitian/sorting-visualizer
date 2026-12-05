@@ -10,7 +10,7 @@ export type Step =
     | { type: "overwrite"; i: number; value: number }
     | { type: "markSorted"; index: number };
 
-export type Algo = "bubble" | "merge" | "quick";
+export type Algo = "bubble" | "insertion" | "merge" | "quick";
 export type SortGen = (arr: number[]) => Generator<Step, void, void>;
 
 /* --------------------------- Algorithms -------------------------- */
@@ -42,6 +42,26 @@ export function* bubbleSortSteps(arr: number[]): Generator<Step, void, void> {
     }
 
     yield { type: "markSorted", index: 0 };
+}
+
+export function* insertionSortSteps(arr: number[]): Generator<Step, void, void> {
+    const a = arr.slice();
+    const n = a.length;
+    if (n === 0) return;
+
+    // Grow a sorted prefix: take the next value and swap it left
+    // until the value before it is no larger.
+    for (let i = 1; i < n; i++) {
+        for (let j = i; j > 0; j--) {
+            yield { type: "compare", i: j - 1, j };
+            if (a[j - 1] <= a[j]) break;
+            [a[j - 1], a[j]] = [a[j], a[j - 1]];
+            yield { type: "swap", i: j - 1, j };
+        }
+    }
+
+    // A value can still move until the last pass, so mark bars sorted at the end.
+    for (let k = 0; k < n; k++) yield { type: "markSorted", index: k };
 }
 
 export function* mergeSortSteps(arr: number[]): Generator<Step, void, void> {
@@ -186,6 +206,12 @@ export const ALGORITHMS: Record<Algo, { label: string; gen: SortGen; time: strin
     bubble: {
         label: "Bubble Sort",
         gen: bubbleSortSteps,
+        time: "Time: O(n²) average/worst, O(n) best (already sorted)",
+        space: "Space: O(1)",
+    },
+    insertion: {
+        label: "Insertion Sort",
+        gen: insertionSortSteps,
         time: "Time: O(n²) average/worst, O(n) best (already sorted)",
         space: "Space: O(1)",
     },
