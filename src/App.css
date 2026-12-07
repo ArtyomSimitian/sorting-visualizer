@@ -36,10 +36,16 @@
   color: var(--accent);
 }
 
+/* Controls + bars. On phones the bars move above the controls (see media query below). */
+.visualizer{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 .controls{
   display: grid;
   gap: 12px;
-  margin-bottom: 16px;
   padding: 14px;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -143,4 +149,97 @@
   text-align: center;
   width: 100%;
   color: var(--muted);
+}
+/* ------------------------------ Phones ------------------------------ */
+@media (max-width: 640px){
+  .app{
+    padding: 12px 12px 24px;
+  }
+
+  .nav{
+    margin-bottom: 6px;
+  }
+
+  h1{
+    font-size: 1.6rem;
+    line-height: 1.2;
+    margin: 4px 0 12px;
+  }
+
+  .visualizer{
+    gap: 12px;
+  }
+
+  /* Bars first, so the sort is visible without scrolling */
+  .bars{
+    order: -1;
+    height: min(42vh, 320px);
+    padding: 8px;
+    gap: 1px;
+    border-radius: 14px;
+  }
+
+  .bars[data-dense="true"]{
+    gap: 0;
+  }
+
+  .bar{
+    border-radius: 2px 2px 0 0;
+  }
+
+  /* Compact two-column controls */
+  .controls{
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "algo  sound"
+      "size  speed"
+      "btns  btns";
+    gap: 10px 12px;
+    padding: 12px;
+    border-radius: 14px;
+    font-size: 0.9rem;
+  }
+
+  .controls label{
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .control--algo{ grid-area: algo; }
+  .control--size{ grid-area: size; }
+  .control--speed{ grid-area: speed; }
+
+  .control--sound{
+    grid-area: sound;
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    align-self: end;
+    gap: 8px;
+    min-height: 40px;
+  }
+
+  .controls select{
+    width: 100%;
+    min-height: 40px;
+  }
+
+  .buttons{
+    grid-area: btns;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding-top: 2px;
+  }
+
+  .buttons button{
+    min-height: 44px;
+    padding: 0.5em 0.25em;
+    font-size: 0.85rem;
+  }
+
+  .explain,
+  .image-wrap{
+    border-radius: 14px;
+  }
 }
