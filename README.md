@@ -17,7 +17,7 @@ The visualizer focuses on clarity and user experience. Users can choose an algor
 ## Features
 
 - Interactive sorting visualization
-- Four algorithms to choose from: Bubble Sort, Insertion Sort, Merge Sort, and Quick Sort
+- Five algorithms to choose from: Bubble Sort, Insertion Sort, Selection Sort, Merge Sort, and Quick Sort
 - Adjustable array size
 - Adjustable animation speed
 - Play and pause controls

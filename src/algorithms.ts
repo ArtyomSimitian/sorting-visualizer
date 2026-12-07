@@ -10,7 +10,7 @@ export type Step =
     | { type: "overwrite"; i: number; value: number }
     | { type: "markSorted"; index: number };
 
-export type Algo = "bubble" | "insertion" | "merge" | "quick";
+export type Algo = "bubble" | "insertion" | "selection" | "merge" | "quick";
 export type SortGen = (arr: number[]) => Generator<Step, void, void>;
 
 /* --------------------------- Algorithms -------------------------- */
@@ -62,6 +62,31 @@ export function* insertionSortSteps(arr: number[]): Generator<Step, void, void> 
 
     // A value can still move until the last pass, so mark bars sorted at the end.
     for (let k = 0; k < n; k++) yield { type: "markSorted", index: k };
+}
+
+export function* selectionSortSteps(arr: number[]): Generator<Step, void, void> {
+    const a = arr.slice();
+    const n = a.length;
+    if (n === 0) return;
+
+    // Each pass finds the smallest value in the unsorted part and swaps it
+    // to the front. That front position is then final.
+    for (let i = 0; i < n - 1; i++) {
+        let min = i;
+        for (let j = i + 1; j < n; j++) {
+            yield { type: "compare", i: min, j };
+            if (a[j] < a[min]) min = j;
+        }
+
+        if (min !== i) {
+            [a[i], a[min]] = [a[min], a[i]];
+            yield { type: "swap", i, j: min };
+        }
+
+        yield { type: "markSorted", index: i };
+    }
+
+    yield { type: "markSorted", index: n - 1 };
 }
 
 export function* mergeSortSteps(arr: number[]): Generator<Step, void, void> {
@@ -213,6 +238,12 @@ export const ALGORITHMS: Record<Algo, { label: string; gen: SortGen; time: strin
         label: "Insertion Sort",
         gen: insertionSortSteps,
         time: "Time: O(n²) average/worst, O(n) best (already sorted)",
+        space: "Space: O(1)",
+    },
+    selection: {
+        label: "Selection Sort",
+        gen: selectionSortSteps,
+        time: "Time: O(n²) best/avg/worst",
         space: "Space: O(1)",
     },
     merge: {
