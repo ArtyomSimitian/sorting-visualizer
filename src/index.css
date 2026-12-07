@@ -1,6 +1,13 @@
-/* Arcade Pop theme: sunshine yellow, thick black outlines, hard shadows. */
-:root{
-  font-family: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+/* Theme tokens: Arcade Pop is the default; additional themes override tokens via [data-theme] on <html>. */
+:root,
+:root[data-theme="arcade-pop"]{
+  --font-body: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --font-display: "Archivo Black", "Arial Black", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+  --title-glow: none;
+
+  font-family: var(--font-body);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   line-height: 1.5;
@@ -9,14 +16,28 @@
   color-scheme: light;
 
   --bg: #ffd23f;        /* sunshine yellow */
+  --bg-image: radial-gradient(rgba(20,20,20,.10) 1.2px, transparent 1.4px);
+  --bg-size: 18px 18px;
+
   --ink: #141414;       /* outlines, text, idle bars */
+  --bar-idle: #141414;
+  --bar-radius: 4px 4px 0 0;
+  --bar-idle-glow: none;
+  --bar-active-glow: none;
+  --bar-sorted-glow: none;
 
   --surface: #ffffff;
   --surface2: #fff6d6;
+  --input-bg: #ffffff;
   --border: #141414;
   --line: 3px;          /* outline weight */
+  --radius: 12px;
+  --btn-radius: 10px;
+  --shadow-sm: 3px 3px 0 var(--ink);
   --shadow: 4px 4px 0 var(--ink);
   --shadow-lg: 6px 6px 0 var(--ink);
+  --btn-hover-transform: translate(-2px, -2px);
+  --btn-active-transform: translate(4px, 4px);
 
   --text: #141414;
   --muted: #3a3320;
@@ -24,8 +45,266 @@
   --accent: #ff3d7f;    /* hot pink: compared pair */
   --accent2: #1f9bff;   /* sky blue: sorted */
   --good: #1f9bff;
+}
 
-  --font-display: "Archivo Black", "Arial Black", system-ui, sans-serif;
+/* Midnight Synth: deep indigo cyber-grid, glowing neon bars */
+:root[data-theme="midnight-synth"]{
+  color-scheme: dark;
+
+  --font-body: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.025em;
+  --title-glow: 0 0 24px rgba(76, 201, 240, 0.25);
+
+  --bg: #0b0e1a;
+  --bg-image:
+    linear-gradient(rgba(76, 201, 240, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(76, 201, 240, 0.06) 1px, transparent 1px);
+  --bg-size: 28px 28px;
+
+  --ink: #eef2ff;
+  --bar-idle: #4cc9f0;
+  --bar-radius: 4px 4px 0 0;
+  --bar-idle-glow: 0 0 8px rgba(76, 201, 240, 0.22);
+  --bar-active-glow: 0 0 14px rgba(255, 46, 147, 0.72);
+  --bar-sorted-glow: 0 0 10px rgba(46, 242, 162, 0.35);
+
+  --surface: #13182b;
+  --surface2: #1d2542;
+  --input-bg: #13182b;
+  --border: #2d3b6e;
+  --line: 1.5px;
+  --radius: 14px;
+  --btn-radius: 10px;
+  --shadow-sm: 0 0 12px rgba(76, 201, 240, 0.16);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(76, 201, 240, 0.08);
+  --btn-hover-transform: translateY(-1px);
+  --btn-active-transform: translateY(1px);
+
+  --text: #eef2ff;
+  --muted: #94a3c8;
+
+  --accent: #ff2e93;
+  --accent2: #2ef2a2;
+  --good: #2ef2a2;
+}
+
+/* Blueprint Studio: architectural Prussian-blue drafting paper */
+:root[data-theme="blueprint-studio"]{
+  color-scheme: dark;
+
+  --font-body: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.02em;
+  --title-glow: none;
+
+  --bg: #123861;
+  --bg-image:
+    linear-gradient(rgba(220, 238, 255, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220, 238, 255, 0.11) 1px, transparent 1px),
+    linear-gradient(rgba(220, 238, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220, 238, 255, 0.04) 1px, transparent 1px);
+  --bg-size: 60px 60px, 60px 60px, 12px 12px, 12px 12px;
+
+  --ink: #dceeff;
+  --bar-idle: #dceeff;
+  --bar-radius: 2px 2px 0 0;
+  --bar-idle-glow: none;
+  --bar-active-glow: none;
+  --bar-sorted-glow: none;
+
+  --surface: rgba(19, 64, 112, 0.92);
+  --surface2: #1c5591;
+  --input-bg: #0e2f54;
+  --border: rgba(224, 241, 255, 0.55);
+  --line: 1.5px;
+  --radius: 6px;
+  --btn-radius: 4px;
+  --shadow-sm: 2px 2px 0 rgba(7, 25, 46, 0.65);
+  --shadow: 3px 3px 0 rgba(7, 25, 46, 0.7);
+  --shadow-lg: 5px 5px 0 rgba(7, 25, 46, 0.75);
+  --btn-hover-transform: translate(-1px, -1px);
+  --btn-active-transform: translate(2px, 2px);
+
+  --text: #f0f7ff;
+  --muted: #b8d6f5;
+
+  --accent: #ff6b35;
+  --accent2: #5ce1e6;
+  --good: #5ce1e6;
+}
+
+/* Matcha Paper: warm Japanese editorial minimalist aesthetic */
+:root[data-theme="matcha-paper"]{
+  color-scheme: light;
+
+  --font-body: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --display-weight: 700;
+  --display-tracking: -0.015em;
+  --title-glow: none;
+
+  --bg: #f5f0e6;
+  --bg-image: radial-gradient(rgba(60, 50, 35, 0.05) 1px, transparent 1px);
+  --bg-size: 14px 14px;
+
+  --ink: #232820;
+  --bar-idle: #384234;
+  --bar-radius: 6px 6px 0 0;
+  --bar-idle-glow: none;
+  --bar-active-glow: none;
+  --bar-sorted-glow: none;
+
+  --surface: #fffdf8;
+  --surface2: #efe7d6;
+  --input-bg: #fffdf8;
+  --border: #d5cab5;
+  --line: 1px;
+  --radius: 16px;
+  --btn-radius: 999px;
+  --shadow-sm: 0 2px 6px rgba(45, 39, 28, 0.06);
+  --shadow: 0 3px 10px rgba(45, 39, 28, 0.08);
+  --shadow-lg: 0 10px 28px rgba(45, 39, 28, 0.09);
+  --btn-hover-transform: translateY(-1px);
+  --btn-active-transform: translateY(0);
+
+  --text: #232820;
+  --muted: #62695b;
+
+  --accent: #df5a3e;
+  --accent2: #5a8f58;
+  --good: #5a8f58;
+}
+
+/* CRT Phosphor: 1983 mainframe terminal with subtle scanlines */
+:root[data-theme="crt-phosphor"]{
+  color-scheme: dark;
+
+  --font-body: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --display-weight: 700;
+  --display-tracking: 0.01em;
+  --title-glow: 0 0 12px rgba(99, 255, 133, 0.35);
+
+  --bg: #060c07;
+  --bg-image: radial-gradient(circle at 50% 0%, rgba(40, 180, 75, 0.12), transparent 65%);
+  --bg-size: 100% 100%;
+
+  --ink: #63ff85;
+  --bar-idle: #23a845;
+  --bar-radius: 0px;
+  --bar-idle-glow: none;
+  --bar-active-glow: 0 0 12px rgba(255, 184, 46, 0.72);
+  --bar-sorted-glow: 0 0 8px rgba(166, 255, 186, 0.45);
+
+  --surface: #0a150c;
+  --surface2: #112415;
+  --input-bg: #071009;
+  --border: #2a753d;
+  --line: 2px;
+  --radius: 3px;
+  --btn-radius: 2px;
+  --shadow-sm: 0 0 8px rgba(72, 255, 118, 0.16);
+  --shadow: 0 0 12px rgba(72, 255, 118, 0.14);
+  --shadow-lg: 0 0 22px rgba(36, 179, 75, 0.18);
+  --btn-hover-transform: translate(0, 0);
+  --btn-active-transform: translateY(1px);
+
+  --text: #63ff85;
+  --muted: #3bb355;
+
+  --accent: #ffb82e;
+  --accent2: #a6ffba;
+  --good: #a6ffba;
+}
+
+/* Swiss Bauhaus: sharp international typographic gallery style */
+:root[data-theme="swiss-bauhaus"]{
+  color-scheme: light;
+
+  --font-body: "Space Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.035em;
+  --title-glow: none;
+
+  --bg: #f2f0eb;
+  --bg-image: none;
+  --bg-size: auto;
+
+  --ink: #121212;
+  --bar-idle: #171717;
+  --bar-radius: 0px;
+  --bar-idle-glow: none;
+  --bar-active-glow: none;
+  --bar-sorted-glow: none;
+
+  --surface: #ffffff;
+  --surface2: #e8e4db;
+  --input-bg: #ffffff;
+  --border: #121212;
+  --line: 2px;
+  --radius: 0px;
+  --btn-radius: 0px;
+  --shadow-sm: none;
+  --shadow: none;
+  --shadow-lg: none;
+  --btn-hover-transform: translate(0, 0);
+  --btn-active-transform: translateY(1px);
+
+  --text: #121212;
+  --muted: #525252;
+
+  --accent: #e53222;
+  --accent2: #1c52d6;
+  --good: #1c52d6;
+}
+
+/* Sunset Vapor: warm plum twilight dark-glass aesthetic */
+:root[data-theme="sunset-vapor"]{
+  color-scheme: dark;
+
+  --font-body: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.02em;
+  --title-glow: none;
+
+  --bg: #180f24;
+  --bg-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 107, 107, 0.16), transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(139, 92, 246, 0.18), transparent 50%);
+  --bg-size: 100% 100%;
+
+  --ink: #fdf2f8;
+  --bar-idle: #9366f9;
+  --bar-radius: 6px 6px 0 0;
+  --bar-idle-glow: none;
+  --bar-active-glow: 0 0 14px rgba(255, 107, 107, 0.65);
+  --bar-sorted-glow: 0 0 10px rgba(254, 202, 87, 0.35);
+
+  --surface: rgba(37, 23, 56, 0.88);
+  --surface2: #352150;
+  --input-bg: #1e122e;
+  --border: rgba(255, 184, 158, 0.28);
+  --line: 1px;
+  --radius: 18px;
+  --btn-radius: 12px;
+  --shadow-sm: 0 4px 12px rgba(9, 4, 16, 0.35);
+  --shadow: 0 6px 18px rgba(9, 4, 16, 0.45);
+  --shadow-lg: 0 14px 36px rgba(9, 4, 16, 0.55);
+  --btn-hover-transform: translateY(-1px);
+  --btn-active-transform: translateY(1px);
+
+  --text: #fdf2f8;
+  --muted: #cbb1db;
+
+  --accent: #ff6b6b;
+  --accent2: #feca57;
+  --good: #feca57;
 }
 
 html, body{
@@ -35,18 +314,36 @@ html, body{
 
 body{
   margin: 0;
+  font-family: var(--font-body);
   color: var(--text);
   background-color: var(--bg);
-  /* faint halftone dots */
-  background-image: radial-gradient(rgba(20,20,20,.10) 1.2px, transparent 1.4px);
-  background-size: 18px 18px;
+  background-image: var(--bg-image);
+  background-size: var(--bg-size);
+  transition: background-color .22s ease, color .22s ease;
+}
+
+/* Subtle CRT scanline overlay when CRT Phosphor theme is active */
+:root[data-theme="crt-phosphor"] body::after{
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.14) 3px,
+    rgba(0, 0, 0, 0.14) 4px
+  );
 }
 
 h1, h2, h3{
   font-family: var(--font-display);
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking);
   line-height: 1.1;
+  text-shadow: var(--title-glow);
 }
 
 h1{
@@ -54,15 +351,15 @@ h1{
 }
 
 a{
-  color: var(--ink);
+  color: var(--text);
   text-decoration: none;
 }
 a:hover{
-  color: var(--ink);
+  color: var(--text);
 }
 
 button{
-  border-radius: 10px;
+  border-radius: var(--btn-radius);
   border: var(--line) solid var(--border);
   padding: 0.55em 1.0em;
   font-size: 0.95em;
@@ -72,24 +369,24 @@ button{
   color: var(--text);
   box-shadow: var(--shadow);
   cursor: pointer;
-  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease, border-color .15s ease;
 }
 button:hover{
-  transform: translate(-2px, -2px);
+  transform: var(--btn-hover-transform);
   box-shadow: var(--shadow-lg);
   background: var(--surface2);
 }
 button:active{
-  transform: translate(4px, 4px);
+  transform: var(--btn-active-transform);
   box-shadow: 0 0 0 var(--ink);
 }
 
 select{
   font: inherit;
   color: var(--text);
-  background: var(--surface);
+  background: var(--input-bg);
   border: var(--line) solid var(--border);
-  border-radius: 10px;
+  border-radius: var(--btn-radius);
   padding: 0.45em 0.8em;
 }
 
@@ -119,6 +416,7 @@ summary:focus-visible{
 }
 
 @media (prefers-reduced-motion: reduce){
+  body,
   button,
   button:hover,
   button:active{

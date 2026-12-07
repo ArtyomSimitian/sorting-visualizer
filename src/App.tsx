@@ -9,6 +9,7 @@ import sortedSfxUrl from "./assets/sorted.wav";
 
 import { Link, Route, Routes } from "react-router-dom";
 import About from "./pages/About";
+import ThemeSwitcher from "./ThemeSwitcher";
 import { ALGORITHMS, coalesceCompareSteps, randomArray } from "./algorithms";
 import type { Algo, Step } from "./algorithms";
 
@@ -545,6 +546,7 @@ export default function App() {
                 <Link className="nav__link" to="/about">
                     About
                 </Link>
+                <ThemeSwitcher />
             </nav>
 
             <Routes>
