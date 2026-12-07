@@ -18,7 +18,7 @@
     color: var(--muted);
     background: var(--surface);
     border: var(--line) solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--radius);
     box-shadow: var(--shadow-lg);
     padding: 0 16px 8px;
     margin-bottom: 20px;
@@ -46,7 +46,7 @@
 .aboutImage {
     width: 480px;   /* change size */
     height: auto;
-    border-radius: 12px;
+    border-radius: var(--radius);
     border: var(--line) solid var(--border);
     display: block;
     margin: -4px; /*move image to the left*/
