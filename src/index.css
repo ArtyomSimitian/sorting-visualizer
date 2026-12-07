@@ -1,25 +1,31 @@
+/* Arcade Pop theme: sunshine yellow, thick black outlines, hard shadows. */
 :root{
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-family: "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: dark;
+  color-scheme: light;
 
-  --bg0: #070a10;
-  --bg1: #0b1020;
+  --bg: #ffd23f;        /* sunshine yellow */
+  --ink: #141414;       /* outlines, text, idle bars */
 
-  --surface: rgba(255,255,255,.04);
-  --surface2: rgba(255,255,255,.06);
-  --border: rgba(255,255,255,.10);
+  --surface: #ffffff;
+  --surface2: #fff6d6;
+  --border: #141414;
+  --line: 3px;          /* outline weight */
+  --shadow: 4px 4px 0 var(--ink);
+  --shadow-lg: 6px 6px 0 var(--ink);
 
-  --text: rgba(255,255,255,.90);
-  --muted: rgba(255,255,255,.62);
+  --text: #141414;
+  --muted: #3a3320;
 
-  --accent: white;   /* white */
-  --accent2: #7c3aed;  /* purple */
-  --good: #2af598;     /* spring-green */
+  --accent: #ff3d7f;    /* hot pink: compared pair */
+  --accent2: #1f9bff;   /* sky blue: sorted */
+  --good: #1f9bff;
+
+  --font-display: "Archivo Black", "Arial Black", system-ui, sans-serif;
 }
 
 html, body{
@@ -30,52 +36,60 @@ html, body{
 body{
   margin: 0;
   color: var(--text);
+  background-color: var(--bg);
+  /* faint halftone dots */
+  background-image: radial-gradient(rgba(20,20,20,.10) 1.2px, transparent 1.4px);
+  background-size: 18px 18px;
+}
 
-  /* Tech Grid + Spotlight background */
-  background:
-          radial-gradient(900px circle at 20% 10%, rgba(255,138,0,.16), transparent 60%),
-          radial-gradient(900px circle at 80% 15%, rgba(124,58,237,.14), transparent 55%),
-          linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px),
-          linear-gradient(180deg, var(--bg0), var(--bg1));
-  background-size: auto, auto, 36px 36px, 36px 36px, auto;
+h1, h2, h3{
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+h1{
+  font-size: clamp(2rem, 5vw, 2.75rem);
 }
 
 a{
-  color: var(--muted);
+  color: var(--ink);
   text-decoration: none;
 }
 a:hover{
-  color: #fff;
+  color: var(--ink);
 }
 
 button{
-  border-radius: 12px;
-  border: 1px solid var(--border);
+  border-radius: 10px;
+  border: var(--line) solid var(--border);
   padding: 0.55em 1.0em;
   font-size: 0.95em;
-  font-weight: 600;
+  font-weight: 700;
   font-family: inherit;
   background: var(--surface);
   color: var(--text);
+  box-shadow: var(--shadow);
   cursor: pointer;
-  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease, background .15s ease;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
 }
 button:hover{
-  transform: translateY(-1px);
-  border-color: rgba(255,138,0,.45);
-  box-shadow: 0 0 0 3px rgba(255,138,0,.12);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
+  background: var(--surface2);
 }
 button:active{
-  transform: translateY(0);
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--ink);
 }
 
 select{
   font: inherit;
   color: var(--text);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
+  border: var(--line) solid var(--border);
+  border-radius: 10px;
   padding: 0.45em 0.8em;
 }
 
@@ -93,4 +107,22 @@ input[type="checkbox"] {
 
 a, button, input, select{
   -webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible{
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  button,
+  button:hover,
+  button:active{
+    transition: none;
+    transform: none;
+  }
 }

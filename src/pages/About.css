@@ -6,14 +6,22 @@
 }
 
 .drop__title{
-    color: white;
+    color: var(--text);
+    font-family: var(--font-display);
     padding: 16px;
     font-size: x-large;
+    cursor: pointer;
 }
 
 .drop{
     font-size: larger;
-    color: darkgrey;
+    color: var(--muted);
+    background: var(--surface);
+    border: var(--line) solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    padding: 0 16px 8px;
+    margin-bottom: 20px;
 }
 
 .aboutText {
@@ -32,14 +40,14 @@
     margin: 8px auto 0;
     text-align: center;
     width: 100%;
-    color: #888888;
+    color: var(--muted);
 }
 
 .aboutImage {
     width: 480px;   /* change size */
     height: auto;
-    border-radius: 16px;
-    border: 5px solid #ffffff;
+    border-radius: 12px;
+    border: var(--line) solid var(--border);
     display: block;
     margin: -4px; /*move image to the left*/
     background-color: white;

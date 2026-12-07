@@ -12,15 +12,17 @@
 }
 
 .nav__link{
-  color: var(--muted);
+  color: var(--text);
+  font-weight: 700;
   padding: 8px 10px;
-  border-radius: 12px;
-  border: 1px solid transparent;
+  border-radius: 10px;
+  border: var(--line) solid transparent;
 }
 .nav__link:hover{
   color: var(--text);
   border-color: var(--border);
   background: var(--surface);
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 /* your separator is an <i> with nav__link */
@@ -56,10 +58,19 @@
   display: grid;
   gap: 8px;
   color: var(--muted);
+  font-weight: 700;
 }
 
 .controls select option{
-  background: rgba(20, 20, 20, 0.90);
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* Arcade Pop panel: thick outline + hard shadow */
+.controls{
+  border-width: var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
 }
 
 .buttons{
@@ -78,48 +89,48 @@
   gap: 2px;
   height: 340px;
   padding: 12px;
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  background: rgba(0,0,0,.25);
+  border-radius: 12px;
+  border: var(--line) solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
   overflow: hidden;
   user-select: none;
-}
-
-/* subtle spotlight inside the stage */
-.bars::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:
-          radial-gradient(600px circle at 30% 15%, rgba(255,255,255,.08), transparent 55%);
 }
 
 .bar{
   flex: 1;
   border-radius: 4px 4px 0 0;
-  background: linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,.08));
+  background: var(--ink);
 }
 
 .bar--active{
-  background: linear-gradient(180deg, rgba(255,138,0,.95), rgba(255,138,0,.40));
-  box-shadow: 0 0 0 1px rgba(255,138,0,.25), 0 14px 34px rgba(255,138,0,.18);
+  background: var(--accent);
 }
 
 .bar--sorted{
-  background: linear-gradient(180deg, rgba(42,245,152,.92), rgba(42,245,152,.30));
+  background: var(--accent2);
 }
 
 .bar--sorted.bar--active{
-  background: linear-gradient(180deg, rgba(255,138,0,.95), rgba(255,138,0,.40));
+  background: var(--accent);
 }
 
 .explain{
   margin-top: 16px;
   padding: 14px;
-  border-radius: 18px;
-  border: 1px solid var(--border);
+  border-radius: 12px;
+  border: var(--line) solid var(--border);
   background: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.explain p{
+  margin: 0.4em 0;
+}
+
+.explain .blankComplexity{
+  color: var(--text);
+  margin-top: 0.2em;
 }
 
 /* Paper Inset Card for the Big-O image (keeps it readable + intentional) */
@@ -127,17 +138,17 @@
   max-width: 980px;
   margin: 18px auto 0;
   padding: 12px;
-  background: #ffffff;
-  border-radius: 18px;
-  border: 1px solid rgba(0,0,0,.10);
-  box-shadow: 0 16px 40px rgba(0,0,0,.22);
+  background: var(--surface);
+  border-radius: 12px;
+  border: var(--line) solid var(--border);
+  box-shadow: var(--shadow-lg);
 }
 
 .cheatsheet-img{
   width: 100%;
   height: auto;
   display: block;
-  border-radius: 14px;
+  border-radius: 6px;
 }
 
 .source-information,
