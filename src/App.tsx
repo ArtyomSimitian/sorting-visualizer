@@ -443,70 +443,72 @@ function SortingVisualizer() {
         <>
             <h1>Sorting Visualizer</h1>
 
-            <div className="controls">
-                <label>
-                    Sound:{" "}
-                    <input type="checkbox" checked={soundOn} onChange={(e) => setSoundOn(e.target.checked)} />
-                </label>
+            <div className="visualizer">
+                <div className="controls">
+                    <label className="control control--sound">
+                        Sound:{" "}
+                        <input type="checkbox" checked={soundOn} onChange={(e) => setSoundOn(e.target.checked)} />
+                    </label>
 
-                <label>
-                    Algorithm:{" "}
-                    <select
-                        value={algo}
-                        onChange={(e) => {
-                            pause(); //if changed while sorting
-                            iterRef.current = null;
-                            clearMarks();
-                            setAlgo(e.target.value as Algo);
-                        }}
-                    >
-                        {Object.entries(ALGORITHMS).map(([key, a]) => (
-                            <option key={key} value={key}>
-                                {a.label}
-                            </option>
-                        ))}
-                    </select>
-                </label>
-
-                <label>
-                    Size: {n}
-                    <input
-                        type="range"
-                        min={5}
-                        max={150}
-                        value={n}
-                        onChange={(e) => resetArray(Number(e.target.value))}
-                    />
-                </label>
-
-                <label>
-                    Speed (ms): {speedMs}
-                    <input type="range" min={0} max={200} value={speedMs} onChange={(e) => setSpeedMs(Number(e.target.value))} />
-                </label>
-
-                <div className="buttons">
-                    <button onClick={() => resetArray()}>Randomize</button>
-                    <button onClick={play}>Play</button>
-                    <button onClick={pause}>Pause</button>
-                    <button onClick={stepOnce}>Step</button>
-                </div>
-            </div>
-
-            <div key={barsVersion} className="bars">
-                {Array.from({ length: n }).map((_, idx) => {
-                    const v = valuesRef.current[idx] ?? 0;
-                    return (
-                        <div
-                            key={idx}
-                            ref={(el) => {
-                                barElsRef.current[idx] = el;
+                    <label className="control control--algo">
+                        Algorithm:{" "}
+                        <select
+                            value={algo}
+                            onChange={(e) => {
+                                pause(); //if changed while sorting
+                                iterRef.current = null;
+                                clearMarks();
+                                setAlgo(e.target.value as Algo);
                             }}
-                            className="bar"
-                            style={{ height: `${v}%` }}
-                            title={`${v}`}
+                        >
+                            {Object.entries(ALGORITHMS).map(([key, a]) => (
+                                <option key={key} value={key}>
+                                    {a.label}
+                                </option>
+                            ))}
+                        </select>
+                    </label>
+
+                    <label className="control control--size">
+                        Size: {n}
+                        <input
+                            type="range"
+                            min={5}
+                            max={150}
+                            value={n}
+                            onChange={(e) => resetArray(Number(e.target.value))}
                         />
-                    );
-                })}
+                    </label>
+
+                    <label className="control control--speed">
+                        Speed (ms): {speedMs}
+                        <input type="range" min={0} max={200} value={speedMs} onChange={(e) => setSpeedMs(Number(e.target.value))} />
+                    </label>
+
+                    <div className="buttons">
+                        <button onClick={() => resetArray()}>Randomize</button>
+                        <button onClick={play}>Play</button>
+                        <button onClick={pause}>Pause</button>
+                        <button onClick={stepOnce}>Step</button>
+                    </div>
+                </div>
+
+                <div key={barsVersion} className="bars" data-dense={n > 60}>
+                    {Array.from({ length: n }).map((_, idx) => {
+                        const v = valuesRef.current[idx] ?? 0;
+                        return (
+                            <div
+                                key={idx}
+                                ref={(el) => {
+                                    barElsRef.current[idx] = el;
+                                }}
+                                className="bar"
+                                style={{ height: `${v}%` }}
+                                title={`${v}`}
+                            />
+                        );
+                    })}
+                </div>
             </div>
 
             <div className="explain">
