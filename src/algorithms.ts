@@ -10,7 +10,7 @@ export type Step =
     | { type: "overwrite"; i: number; value: number }
     | { type: "markSorted"; index: number };
 
-export type Algo = "bubble" | "insertion" | "selection" | "merge" | "quick";
+export type Algo = "bubble" | "insertion" | "selection" | "merge" | "quick" | "heap";
 export type SortGen = (arr: number[]) => Generator<Step, void, void>;
 
 /* --------------------------- Algorithms -------------------------- */
@@ -198,6 +198,50 @@ export function* quickSortSteps(arr: number[]): Generator<Step, void, void> {
     }
 }
 
+export function* heapSortSteps(arr: number[]): Generator<Step, void, void> {
+    const a = arr.slice();
+    const n = a.length;
+    if (n === 0) return;
+
+    // Move the value at `root` down until both children are no larger.
+    // Only the first `size` positions belong to the heap.
+    function* siftDown(root: number, size: number): Generator<Step, void, void> {
+        while (true) {
+            const left = 2 * root + 1;
+            if (left >= size) return;
+
+            let largest = root;
+            yield { type: "compare", i: largest, j: left };
+            if (a[left] > a[largest]) largest = left;
+
+            const right = left + 1;
+            if (right < size) {
+                yield { type: "compare", i: largest, j: right };
+                if (a[right] > a[largest]) largest = right;
+            }
+
+            if (largest === root) return;
+            [a[root], a[largest]] = [a[largest], a[root]];
+            yield { type: "swap", i: root, j: largest };
+            root = largest;
+        }
+    }
+
+    // Build a max-heap: sift down every parent, starting from the last one.
+    for (let i = (n >> 1) - 1; i >= 0; i--) yield* siftDown(i, n);
+
+    // Swap the largest value (the root) to the end of the heap. That position
+    // is then final, so the heap shrinks by one and the new root sifts down.
+    for (let end = n - 1; end > 0; end--) {
+        [a[0], a[end]] = [a[end], a[0]];
+        yield { type: "swap", i: 0, j: end };
+        yield { type: "markSorted", index: end };
+        yield* siftDown(0, end);
+    }
+
+    yield { type: "markSorted", index: 0 };
+}
+
 /**
  * Optimization: collapse runs of compares to the latest compare
  * before a real action step. Huge step-count reduction.
@@ -257,6 +301,12 @@ export const ALGORITHMS: Record<Algo, { label: string; gen: SortGen; time: strin
         gen: quickSortSteps,
         time: "Time: O(n log(n)) best/avg, O(n²) worst",
         space: "Space: O(log(n))",
+    },
+    heap: {
+        label: "Heap Sort",
+        gen: heapSortSteps,
+        time: "Time: O(n log(n)) best/avg/worst",
+        space: "Space: O(1)",
     },
 };
 
