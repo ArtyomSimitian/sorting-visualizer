@@ -48,28 +48,36 @@ function useAudioPools(soundOn: boolean) {
     }, []);
 
 
+    function ensurePoolsLoaded() {
+        if (!swapPoolRef.current.length) {
+            swapPoolRef.current = Array.from({ length: 6 }, () => {
+                const a = new Audio(swapSfxUrl);
+                a.volume = 0.25;
+                a.preload = "auto";
+                return a;
+            });
+        }
+
+        if (!sortedPoolRef.current.length) {
+            sortedPoolRef.current = Array.from({ length: 4 }, () => {
+                const a = new Audio(sortedSfxUrl);
+                a.volume = 0.35;
+                a.preload = "auto";
+                return a;
+            });
+        }
+    }
+
     useEffect(() => {
-        swapPoolRef.current = Array.from({ length: 6 }, () => {
-            const a = new Audio(swapSfxUrl);
-            a.volume = 0.25;
-            a.preload = "auto";
-            return a;
-        });
-
-        sortedPoolRef.current = Array.from({ length: 4 }, () => {
-            const a = new Audio(sortedSfxUrl);
-            a.volume = 0.35;
-            a.preload = "auto";
-            return a;
-        });
-
-        return () => {
-            swapPoolRef.current = [];
-            sortedPoolRef.current = [];
-        };
-    }, []);
+        if (soundOn) {
+            ensurePoolsLoaded();
+        }
+    }, [soundOn]);
 
     async function primeAudio() {
+        if (!soundOnRef.current) return;
+        ensurePoolsLoaded();
+
         const a1 = swapPoolRef.current[0];
         const a2 = sortedPoolRef.current[0];
         try {
@@ -112,6 +120,8 @@ function useAudioPools(soundOn: boolean) {
 
     function flushQueuedAudio() {
         audioRafRef.current = null;
+        if (!soundOnRef.current) return;
+        ensurePoolsLoaded();
         const now = performance.now();
 
         if (pendingSwapRef.current) {
@@ -144,6 +154,7 @@ function useAudioPools(soundOn: boolean) {
 
     function queueSwapSound(speedMs: number) {
         if (!soundOnRef.current) return;
+        ensurePoolsLoaded();
         const forceThrottle = speedMs === 0;
         if (!isMobileRef.current && !forceThrottle) {
             playFromPool(swapPoolRef.current, swapIdxRef);
@@ -156,6 +167,7 @@ function useAudioPools(soundOn: boolean) {
 
     function queueSortedSound(speedMs: number) {
         if (!soundOnRef.current) return;
+        ensurePoolsLoaded();
         const forceThrottle = speedMs === 0;
         if (!isMobileRef.current && !forceThrottle) {
             playFromPool(sortedPoolRef.current, sortedIdxRef);
@@ -173,6 +185,8 @@ function useAudioPools(soundOn: boolean) {
     useEffect(() => {
         return () => {
             if (audioRafRef.current != null) cancelAnimationFrame(audioRafRef.current);
+            swapPoolRef.current = [];
+            sortedPoolRef.current = [];
         };
     }, []);
 
