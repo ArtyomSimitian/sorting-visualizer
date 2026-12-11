@@ -16,23 +16,23 @@ The visualizer focuses on clarity and user experience. Users can choose an algor
 
 ## Features
 
-- Interactive sorting visualization
+- Interactive sorting visualization with real-time highlighting for active comparisons and sorted elements
 - Six algorithms to choose from: Bubble Sort, Insertion Sort, Selection Sort, Merge Sort, Quick Sort, and Heap Sort
-- Adjustable array size
-- Adjustable animation speed
-- Play and pause controls
-- Step-through execution
-- Sound toggle
-- Real-time visual feedback for active comparisons
-- Highlighting for sorted elements
-- Dark, minimal UI designed for focus and readability
+- Built-in theme switcher with 7 selectable light and dark themes (Arcade Pop default, Midnight Synth, Blueprint Studio, Matcha Paper, CRT Phosphor, Swiss Bauhaus, and Sunset Vapor), saved in `localStorage`
+- Adjustable array size (5–150 elements) and animation speed (0–200 ms)
+- Play, pause, randomize, and step-through execution controls
+- Optional sound effects (lazy-loaded only when sound is enabled)
+- Mobile-friendly layout that places the visualization above compact controls on smaller screens
+- Time and space complexity summary for each algorithm, a Big-O cheatsheet, and an About page covering sorting concepts
+- Keyboard-accessible theme picker, visible focus outlines, and `prefers-reduced-motion` support
 
 ## Tech Stack
 
 - **React** with **React Router**
 - **TypeScript**
-- **CSS**
+- **CSS** (with CSS custom properties for theming)
 - **Vite** for development and builds
+- **Vitest** for testing
 - **Netlify** for hosting
 
 ## Why I Built It
@@ -63,6 +63,8 @@ The visualization is designed to make algorithm behavior easier to follow by cle
 
 Each algorithm lives in `src/algorithms.ts` as a generator that yields steps (`compare`, `swap`, `overwrite`, `markSorted`). The UI never reads the algorithm's internal array. It only replays those steps on the bars, so the steps by themselves have to produce a correctly sorted result.
 
+Themes are defined with CSS custom properties in `src/index.css` keyed by `[data-theme]` on `<html>`, backed by metadata and `localStorage` helpers in `src/themes.ts` and an inline script in `index.html` that restores the saved theme before first paint.
+
 ## Local Development
 
 ```bash
@@ -83,7 +85,10 @@ npm run preview
 
 ## Testing
 
-The tests use [Vitest](https://vitest.dev). They replay each algorithm's steps the same way the visualizer does and check that the result is sorted and that every bar ends up marked as sorted. They cover edge cases (empty, single value, already sorted, reversed, duplicates) and random arrays at every size the UI allows.
+The test suite uses [Vitest](https://vitest.dev):
+
+- **Algorithm tests (`src/algorithms.test.ts`):** Replay each algorithm's yielded steps the same way the visualizer does and check that the result is sorted, every bar ends up marked as sorted, and the input array is untouched. They cover edge cases (empty, single value, already sorted, reversed, duplicates), compare-step coalescing, and random arrays across the sizes the UI allows.
+- **Theme tests (`src/themes.test.ts`):** Verify theme ID validation, `localStorage` persistence and fallback behavior, and applying `data-theme` and `<meta name="theme-color">`.
 
 ```bash
 npm test           # run the test suite
