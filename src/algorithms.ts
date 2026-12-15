@@ -245,26 +245,38 @@ export function* heapSortSteps(arr: number[]): Generator<Step, void, void> {
 /**
  * Optimization: collapse runs of compares to the latest compare
  * before a real action step. Huge step-count reduction.
+ * Pass `onCompare` to record the exact pre-coalesced compare count
+ * as each collapsed compare step is yielded.
  */
-export function* coalesceCompareSteps(src: Generator<Step, void, void>): Generator<Step, void, void> {
+export function* coalesceCompareSteps(
+    src: Generator<Step, void, void>,
+    onCompare?: (count: number) => void
+): Generator<Step, void, void> {
     let pending: Step | null = null;
+    let pendingCount = 0;
 
     while (true) {
         const r = src.next();
         if (r.done) {
-            if (pending) yield pending;
+            if (pending) {
+                onCompare?.(pendingCount);
+                yield pending;
+            }
             return;
         }
 
         const step = r.value;
         if (step.type === "compare") {
             pending = step;
+            pendingCount++;
             continue;
         }
 
         if (pending) {
+            onCompare?.(pendingCount);
             yield pending;
             pending = null;
+            pendingCount = 0;
         }
 
         yield step;

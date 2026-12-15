@@ -81,6 +81,17 @@ describe.each(algos)("%s sort", (algo) => {
             expect(values).toEqual(numericSort(input));
         }
     });
+    it("reports exact raw comparison counts when coalescing", () => {
+        const input = randomArray(30);
+        const rawCompares = [...gen(input)].filter((s) => s.type === "compare").length;
+        let reportedCompares = 0;
+        for (const step of coalesceCompareSteps(gen(input), (count) => {
+            reportedCompares += count;
+        })) {
+            void step;
+        }
+        expect(reportedCompares).toBe(rawCompares);
+    });
 });
 
 describe("coalesceCompareSteps", () => {
@@ -92,11 +103,13 @@ describe("coalesceCompareSteps", () => {
             yield { type: "compare", i: 2, j: 3 };
         }
 
-        expect([...coalesceCompareSteps(steps())]).toEqual([
+        const counts: number[] = [];
+        expect([...coalesceCompareSteps(steps(), (count) => counts.push(count))]).toEqual([
             { type: "compare", i: 1, j: 2 },
             { type: "swap", i: 1, j: 2 },
             { type: "compare", i: 2, j: 3 },
         ]);
+        expect(counts).toEqual([2, 1]);
     });
 });
 

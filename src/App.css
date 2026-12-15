@@ -210,6 +210,95 @@
   box-shadow: var(--bar-active-glow);
 }
 
+/* Color legend + live operation counters */
+.stage-meta{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: var(--line) solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.88rem;
+}
+
+.legend{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.legend__item{
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend__swatch{
+  width: 12px;
+  height: 14px;
+  border-radius: var(--bar-radius);
+  border: 1.5px solid var(--border);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.legend__swatch--idle{
+  background: var(--bar-idle);
+  box-shadow: var(--bar-idle-glow);
+}
+
+.legend__swatch--active{
+  background: var(--accent);
+  box-shadow: var(--bar-active-glow);
+}
+
+.legend__swatch--sorted{
+  background: var(--accent2);
+  box-shadow: var(--bar-sorted-glow);
+}
+
+.stats{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin: 0;
+}
+
+.stats__item{
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.stats__item dt{
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.stats__item dt::after{
+  content: ":";
+}
+
+.stats__value{
+  margin: 0;
+  color: var(--text);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  min-width: 4ch;
+  text-align: right;
+}
+
 .explain{
   margin-top: 16px;
   padding: 14px;
@@ -289,13 +378,37 @@
     gap: 12px;
   }
 
-  /* Bars first, so the sort is visible without scrolling */
+  /* Bars first, followed by compact legend/counters, so the sort is visible without scrolling */
   .bars{
-    order: -1;
+    order: -2;
     height: min(42vh, 320px);
     padding: 8px;
     gap: 1px;
     border-radius: var(--radius);
+  }
+
+  .stage-meta{
+    order: -1;
+    padding: 8px 10px;
+    gap: 6px 12px;
+    font-size: 0.78rem;
+  }
+
+  .legend{
+    gap: 6px 12px;
+  }
+
+  .legend__swatch{
+    width: 10px;
+    height: 12px;
+  }
+
+  .stats{
+    gap: 6px 14px;
+  }
+
+  .stats__value{
+    min-width: 0;
   }
 
   .bars[data-dense="true"]{
