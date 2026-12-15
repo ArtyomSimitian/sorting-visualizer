@@ -17,6 +17,7 @@ The visualizer focuses on clarity and user experience. Users can choose an algor
 ## Features
 
 - Interactive sorting visualization with real-time highlighting for active comparisons and sorted elements
+- Theme-aware bar color legend (`Unsorted`, `Comparing`, `Sorted`) and live comparison and swap/write counters
 - Six algorithms to choose from: Bubble Sort, Insertion Sort, Selection Sort, Merge Sort, Quick Sort, and Heap Sort
 - Built-in theme switcher with 7 selectable light and dark themes (Arcade Pop default, Midnight Synth, Blueprint Studio, Matcha Paper, CRT Phosphor, Swiss Bauhaus, and Sunset Vapor), saved in `localStorage`
 - Adjustable array size (5–150 elements) and animation speed (0–200 ms)

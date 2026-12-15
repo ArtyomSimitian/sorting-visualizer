@@ -1,5 +1,5 @@
 // src/App.tsx
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { RefObject } from "react";
 import "./App.css";
 
@@ -224,6 +224,12 @@ function SortingVisualizer() {
 
     // DOM refs
     const barElsRef = useRef<(HTMLDivElement | null)[]>(new Array(40).fill(null));
+    const comparisonsElRef = useRef<HTMLElement | null>(null);
+    const swapsElRef = useRef<HTMLElement | null>(null);
+
+    // Live operation counts (kept in refs so fast frames avoid React re-renders)
+    const comparisonsRef = useRef(0);
+    const swapsRef = useRef(0);
 
     // Runner refs
     const playingRef = useRef(false);
@@ -279,6 +285,21 @@ function SortingVisualizer() {
         sortedRef.current.fill(false);
     }
 
+    function syncCounters() {
+        if (comparisonsElRef.current) {
+            comparisonsElRef.current.textContent = comparisonsRef.current.toLocaleString();
+        }
+        if (swapsElRef.current) {
+            swapsElRef.current.textContent = swapsRef.current.toLocaleString();
+        }
+    }
+
+    function resetCounters() {
+        comparisonsRef.current = 0;
+        swapsRef.current = 0;
+        syncCounters();
+    }
+
     /* ---------- Run control ---------- */
 
     function cancelRaf() {
@@ -297,9 +318,12 @@ function SortingVisualizer() {
         if (iterRef.current) return;
 
         clearMarks();
+        resetCounters();
 
         const raw = ALGORITHMS[algoRef.current].gen(valuesRef.current);
-        iterRef.current = coalesceCompareSteps(raw);
+        iterRef.current = coalesceCompareSteps(raw, (count) => {
+            comparisonsRef.current += count;
+        });
 
         resetSoundTimers();
     }
@@ -315,6 +339,7 @@ function SortingVisualizer() {
 
             case "swap": {
                 pendingActiveRef.current = { i: step.i, j: step.j };
+                swapsRef.current++;
                 queueSwapSound(speed);
 
                 const a = valuesRef.current;
@@ -332,6 +357,7 @@ function SortingVisualizer() {
 
             case "overwrite":
                 pendingActiveRef.current = { i: step.i, j: step.i };
+                swapsRef.current++;
                 queueSwapSound(speed);
 
                 valuesRef.current[step.i] = step.value;
@@ -393,11 +419,12 @@ function SortingVisualizer() {
             }
         }
 
-        // paint active ONCE per frame (after swaps/sorted updates)
+        // paint active and sync counters ONCE per frame (after swaps/sorted updates)
         if (pendingActiveRef.current) {
             setActivePair(pendingActiveRef.current);
             pendingActiveRef.current = null;
         }
+        syncCounters();
 
         if (playingRef.current && iterRef.current) {
             rafIdRef.current = requestAnimationFrame(tick);
@@ -429,6 +456,7 @@ function SortingVisualizer() {
             setActivePair(pendingActiveRef.current);
             pendingActiveRef.current = null;
         }
+        syncCounters();
     }
 
     function resetArray(newN = n) {
@@ -442,11 +470,16 @@ function SortingVisualizer() {
         pendingActiveRef.current = null;
         barElsRef.current = new Array(newN).fill(null);
 
+        resetCounters();
         resetSoundTimers();
 
         if (newN !== n) setN(newN);
         setBarsVersion((v) => v + 1);
     }
+
+    useLayoutEffect(() => {
+        syncCounters();
+    }, []);
 
     // cleanup
     useEffect(() => {
@@ -473,6 +506,7 @@ function SortingVisualizer() {
                                 pause(); //if changed while sorting
                                 iterRef.current = null;
                                 clearMarks();
+                                resetCounters();
                                 setAlgo(e.target.value as Algo);
                             }}
                         >
@@ -506,6 +540,34 @@ function SortingVisualizer() {
                         <button onClick={pause}>Pause</button>
                         <button onClick={stepOnce}>Step</button>
                     </div>
+                </div>
+
+                <div className="stage-meta" aria-label="Color legend and operation counters">
+                    <ul className="legend" aria-label="Bar color legend">
+                        <li className="legend__item">
+                            <span className="legend__swatch legend__swatch--idle" aria-hidden="true" />
+                            Unsorted
+                        </li>
+                        <li className="legend__item">
+                            <span className="legend__swatch legend__swatch--active" aria-hidden="true" />
+                            Comparing
+                        </li>
+                        <li className="legend__item">
+                            <span className="legend__swatch legend__swatch--sorted" aria-hidden="true" />
+                            Sorted
+                        </li>
+                    </ul>
+
+                    <dl className="stats" aria-live="off">
+                        <div className="stats__item">
+                            <dt>Comparisons</dt>
+                            <dd ref={comparisonsElRef} className="stats__value" />
+                        </div>
+                        <div className="stats__item">
+                            <dt>{algo === "merge" ? "Writes" : "Swaps"}</dt>
+                            <dd ref={swapsElRef} className="stats__value" />
+                        </div>
+                    </dl>
                 </div>
 
                 <div key={barsVersion} className="bars" data-dense={n > 60}>
