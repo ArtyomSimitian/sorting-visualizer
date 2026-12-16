@@ -7,7 +7,7 @@ import bigOCheatSheet from "./assets/Big-O_Cheatsheet.png";
 import swapSfxUrl from "./assets/swap.wav";
 import sortedSfxUrl from "./assets/sorted.wav";
 
-import { Link, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
+import { Link, NavLink, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
 import About from "./pages/About";
 import Challenge from "./pages/Challenge";
 import ThemeSwitcher from "./ThemeSwitcher";
@@ -639,20 +639,20 @@ export default function App() {
     return (
         <div className="app">
             <ScrollToTop />
-            <nav className="nav">
-                <Link className="nav__link" to="/">
-                    Home
-                </Link>
-                <i className="nav__link">|</i>
-                <Link className="nav__link" to="/about">
-                    About
-                </Link>
-                <i className="nav__link nav__link--wide">|</i>
-                <Link className="nav__link nav__link--wide" to="/challenge">
-                    Challenge
-                </Link>
+            <header className="nav">
+                <nav className="nav__tabs" aria-label="Main">
+                    <NavLink className="nav__link" to="/" end>
+                        Home
+                    </NavLink>
+                    <NavLink className="nav__link" to="/about">
+                        About
+                    </NavLink>
+                    <NavLink className="nav__link" to="/challenge">
+                        Challenge
+                    </NavLink>
+                </nav>
                 <ThemeSwitcher />
-            </nav>
+            </header>
 
             <Routes>
                 <Route path="/" element={<SortingVisualizer />} />
