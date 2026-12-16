@@ -346,6 +346,49 @@
   width: 100%;
   color: var(--muted);
 }
+/* ---------------------- Home page call to action ---------------------- */
+
+.challenge-cta{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: var(--line) solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+
+.challenge-cta__text{
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1.15rem;
+}
+
+.challenge-cta__text span{
+  color: var(--accent);
+}
+
+.challenge-cta__link{
+  display: inline-block;
+  padding: 0.55em 1em;
+  font-weight: 700;
+  border: var(--line) solid var(--border);
+  border-radius: var(--btn-radius);
+  background: var(--accent);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+.challenge-cta__link:hover{
+  color: #fff;
+  transform: var(--btn-hover-transform);
+  box-shadow: var(--shadow-lg);
+}
+
 /* ------------------------------ Phones ------------------------------ */
 @media (max-width: 640px){
   .app{
@@ -355,6 +398,11 @@
   .nav{
     margin-bottom: 6px;
     gap: 6px;
+  }
+
+  /* No room for a third link beside the theme switcher; Home links to the challenge instead. */
+  .nav__link--wide{
+    display: none;
   }
 
   .theme-switcher__trigger{
@@ -468,6 +516,11 @@
     min-height: 44px;
     padding: 0.5em 0.25em;
     font-size: 0.85rem;
+  }
+
+  .challenge-cta__link{
+    width: 100%;
+    text-align: center;
   }
 
   .explain,
