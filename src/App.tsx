@@ -7,10 +7,11 @@ import bigOCheatSheet from "./assets/Big-O_Cheatsheet.png";
 import swapSfxUrl from "./assets/swap.wav";
 import sortedSfxUrl from "./assets/sorted.wav";
 
-import { Link, Route, Routes } from "react-router-dom";
+import { Link, Route, Routes, useLocation, useSearchParams } from "react-router-dom";
 import About from "./pages/About";
 import Challenge from "./pages/Challenge";
 import ThemeSwitcher from "./ThemeSwitcher";
+import { isAlgo } from "./challenge";
 import { ALGORITHMS, coalesceCompareSteps, randomArray } from "./algorithms";
 import type { Algo, Step } from "./algorithms";
 
@@ -199,8 +200,12 @@ function useAudioPools(soundOn: boolean) {
 type ActivePair = { i: number; j: number } | null;
 
 function SortingVisualizer() {
-    // UI State
-    const [algo, setAlgo] = useState<Algo>("bubble");
+    // UI State (an ?algo= link, e.g. from the About page, picks the starting algorithm)
+    const [params] = useSearchParams();
+    const [algo, setAlgo] = useState<Algo>(() => {
+        const fromUrl = params.get("algo");
+        return isAlgo(fromUrl) ? fromUrl : "bubble";
+    });
     const [n, setN] = useState(40);
     const [speedMs, setSpeedMs] = useState(20);
     const [soundOn, setSoundOn] = useState(false);
@@ -621,9 +626,19 @@ function SortingVisualizer() {
 
 /* ---------------------------- Router ---------------------------- */
 
+/** Start each page at the top (links from deep in the About page would otherwise keep its scroll position). */
+function ScrollToTop() {
+    const { pathname } = useLocation();
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [pathname]);
+    return null;
+}
+
 export default function App() {
     return (
         <div className="app">
+            <ScrollToTop />
             <nav className="nav">
                 <Link className="nav__link" to="/">
                     Home
