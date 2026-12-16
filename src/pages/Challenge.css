@@ -1,0 +1,423 @@
+/* "Can you sort faster?" challenge page. Uses the theme tokens from index.css. */
+
+.challenge{
+  display: grid;
+  gap: 14px;
+}
+
+.challenge__title{
+  margin: 4px 0 2px;
+}
+
+.challenge__algo{
+  color: var(--accent);
+}
+
+/* ---------------------------- Settings ---------------------------- */
+
+.challenge-settings{
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) auto auto auto;
+  align-items: end;
+  gap: 12px 18px;
+  padding: 14px;
+  border: var(--line) solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+
+.challenge-settings__field{
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.challenge-settings__field legend{
+  padding: 0;
+  margin-bottom: 6px;
+}
+
+.challenge-settings__field select{
+  min-height: 40px;
+}
+
+.challenge-settings__hint{
+  font-weight: 400;
+  font-size: 0.8em;
+  margin-left: 4px;
+}
+
+.challenge-settings__actions{
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* Only phones collapse the settings, so only they need a way back to them. */
+.challenge-settings__edit{
+  display: none;
+}
+
+.challenge-settings__actions button{
+  min-height: 44px;
+  min-width: 128px;
+}
+
+.challenge-start{
+  background: var(--accent);
+  color: #fff;
+}
+.challenge-start:hover{
+  background: var(--accent);
+  filter: brightness(1.06);
+}
+
+button:disabled,
+select:disabled{
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.segmented{
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.segmented__option{
+  min-height: 40px;
+  min-width: 44px;
+  padding: 0.4em 0.75em;
+  font-size: 0.88rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.segmented__option[aria-pressed="true"]{
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+:root[data-theme="midnight-synth"] .segmented__option[aria-pressed="true"],
+:root[data-theme="blueprint-studio"] .segmented__option[aria-pressed="true"],
+:root[data-theme="crt-phosphor"] .segmented__option[aria-pressed="true"]{
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.challenge-hint{
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+/* ----------------------------- Arena ------------------------------ */
+
+.arena{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.race-panel{
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: var(--line) solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  min-width: 0;
+}
+
+.race-panel__head{
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.race-panel__head h2{
+  margin: 0;
+  font-size: 1.15rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.race-panel__meta{
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.race-panel__clock{
+  margin-left: auto;
+  font-weight: 700;
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.race-bars{
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  height: 300px;
+  padding: 8px;
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--surface2);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* The whole column is the hit area, so short bars are easy to grab on a phone. */
+.race-col{
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 6px;
+  outline-offset: 1px;
+}
+
+.race-col .bar{
+  width: 100%;
+  transition: background .12s ease, transform .12s ease;
+}
+
+.race-bars--you[data-interactive="true"]{
+  touch-action: none; /* keep iOS from scrolling while a bar is dragged */
+}
+
+.race-bars--you[data-interactive="true"] .race-col{
+  cursor: grab;
+}
+@media (hover: hover){
+  .race-bars--you[data-interactive="true"] .race-col:hover{
+    background: rgba(127, 127, 127, 0.10);
+  }
+}
+
+.bar--dragging{
+  background: var(--accent);
+  box-shadow: var(--bar-active-glow);
+  transform: translateY(-6px);
+  cursor: grabbing;
+}
+
+.bar--selected{
+  background: var(--accent);
+  box-shadow: var(--bar-active-glow);
+  outline: 3px dashed var(--ink);
+  outline-offset: 2px;
+}
+
+.race-overlay{
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  pointer-events: none;
+}
+
+.race-overlay__count{
+  font-family: var(--font-display);
+  font-size: 5rem;
+  line-height: 1;
+  color: var(--accent);
+  text-shadow: var(--title-glow);
+}
+
+.race-overlay__text{
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 8px 14px;
+  border: var(--line) solid var(--border);
+  border-radius: var(--btn-radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ----------------------------- Result ----------------------------- */
+
+.challenge-status:empty{
+  display: none;
+}
+
+.result{
+  padding: 12px 14px;
+  border: var(--line) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-lg);
+  border-left-width: 8px;
+}
+
+.result--win{ border-left-color: var(--accent2); }
+.result--lose{ border-left-color: var(--accent); }
+
+.result p{
+  margin: 0.2em 0;
+}
+
+.result__title{
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: 1.35rem;
+}
+
+.result__best,
+.challenge-best{
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: 0;
+}
+
+.challenge-back{
+  margin: 4px 0 0;
+}
+.challenge-back a{
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ------------------------------ Phones ------------------------------ */
+
+@media (max-width: 760px){
+  .challenge-settings{
+    grid-template-columns: 1fr 1fr;
+  }
+  .challenge-settings__field:first-child{
+    grid-column: 1 / -1;
+  }
+  .challenge-settings__field:nth-child(3){
+    grid-column: 1 / -1;
+  }
+  .challenge-settings__actions{
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+@media (max-width: 640px){
+  .challenge{
+    gap: 10px;
+  }
+
+  .challenge__title{
+    font-size: 1.45rem;
+  }
+
+  .challenge-settings{
+    padding: 12px;
+    gap: 10px 12px;
+    font-size: 0.9rem;
+  }
+
+  .challenge-settings__actions button{
+    min-width: 0;
+    width: 100%;
+  }
+
+  .segmented{
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+  }
+
+  .segmented__option{
+    min-width: 0;
+    padding: 0.4em 0.1em;
+    font-size: 0.78rem;
+    letter-spacing: -0.02em;
+  }
+
+  /* From the countdown on, only the race buttons stay, so both racers fit on screen. */
+  .challenge-settings[data-collapsed="true"]{
+    grid-template-columns: 1fr;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .challenge-settings[data-collapsed="true"] .challenge-settings__field,
+  .challenge-settings[data-collapsed="true"] ~ .challenge-hint{
+    display: none;
+  }
+  .challenge-settings[data-collapsed="true"] .challenge-settings__actions{
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .challenge-settings[data-collapsed="true"] .challenge-settings__actions > button{
+    flex: 1;
+  }
+  .challenge-settings[data-collapsed="true"] .challenge-settings__edit{
+    display: inline-block;
+  }
+
+  /* The result shows above the bars, so it is on screen the moment the player finishes. */
+  .challenge-status{
+    order: -1;
+  }
+  .challenge__title{
+    order: -3;
+  }
+  .challenge-settings{
+    order: -2;
+  }
+
+  .challenge-hint{
+    font-size: 0.82rem;
+  }
+
+  .arena{
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .race-panel{
+    padding: 8px 10px 10px;
+    gap: 6px;
+  }
+
+  .race-panel__head h2{
+    font-size: 1rem;
+  }
+
+  .race-bars--you{
+    height: min(30vh, 250px);
+    gap: 3px;
+    padding: 6px;
+  }
+
+  .race-bars--algo{
+    height: min(17vh, 140px);
+    gap: 2px;
+    padding: 6px;
+  }
+
+  .race-overlay__count{
+    font-size: 3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce){
+  .race-col .bar{
+    transition: none;
+  }
+  .bar--dragging{
+    transform: none;
+  }
+}

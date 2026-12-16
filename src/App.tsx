@@ -9,6 +9,7 @@ import sortedSfxUrl from "./assets/sorted.wav";
 
 import { Link, Route, Routes } from "react-router-dom";
 import About from "./pages/About";
+import Challenge from "./pages/Challenge";
 import ThemeSwitcher from "./ThemeSwitcher";
 import { ALGORITHMS, coalesceCompareSteps, randomArray } from "./algorithms";
 import type { Algo, Step } from "./algorithms";
@@ -588,6 +589,15 @@ function SortingVisualizer() {
                 </div>
             </div>
 
+            <div className="challenge-cta">
+                <p className="challenge-cta__text">
+                    Can you sort faster than <span>{info.label}</span>?
+                </p>
+                <Link className="challenge-cta__link" to={`/challenge?algo=${algo}`} onClick={pause}>
+                    Take the challenge
+                </Link>
+            </div>
+
             <div className="explain">
                 <h2 className="blankComplexity">{info.label} Complexity:</h2>
                 <p>{info.time}</p>
@@ -622,12 +632,17 @@ export default function App() {
                 <Link className="nav__link" to="/about">
                     About
                 </Link>
+                <i className="nav__link nav__link--wide">|</i>
+                <Link className="nav__link nav__link--wide" to="/challenge">
+                    Challenge
+                </Link>
                 <ThemeSwitcher />
             </nav>
 
             <Routes>
                 <Route path="/" element={<SortingVisualizer />} />
                 <Route path="/about" element={<About />} />
+                <Route path="/challenge" element={<Challenge />} />
                 <Route path="*" element={<div>Page not found</div>} />
             </Routes>
         </div>
