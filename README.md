@@ -24,7 +24,8 @@ The visualizer focuses on clarity and user experience. Users can choose an algor
 - Play, pause, randomize, and step-through execution controls
 - Optional sound effects (lazy-loaded only when sound is enabled)
 - Mobile-friendly layout that places the visualization above compact controls on smaller screens
-- Time and space complexity summary for each algorithm, a Big-O cheatsheet, and an About page covering sorting concepts
+- **"Can you sort faster?" Challenge mode** (`/challenge`): race any algorithm on the same array by dragging, tapping, or using the keyboard, with selectable bar counts, difficulty levels, shareable URL settings, and `localStorage` best times
+- **Interactive About page** (`/about`): live mini-demos for each algorithm, a head-to-head operation race across input shapes (random, nearly sorted, reversed, few unique values), plus complexity summaries and a Big-O cheatsheet on the main visualizer
 - Keyboard-accessible theme picker, visible focus outlines, and `prefers-reduced-motion` support
 
 ## Tech Stack
@@ -90,6 +91,8 @@ The test suite uses [Vitest](https://vitest.dev):
 
 - **Algorithm tests (`src/algorithms.test.ts`):** Replay each algorithm's yielded steps the same way the visualizer does and check that the result is sorted, every bar ends up marked as sorted, and the input array is untouched. They cover edge cases (empty, single value, already sorted, reversed, duplicates), compare-step coalescing, and random arrays across the sizes the UI allows.
 - **Theme tests (`src/themes.test.ts`):** Verify theme ID validation, `localStorage` persistence and fallback behavior, and applying `data-theme` and `<meta name="theme-color">`.
+- **Challenge tests (`src/challenge.test.ts`):** Verify challenge array generation, drag/swap move helpers, algorithm race step replay, URL setting validation, and time/key formatting.
+- **About page tests (`src/about.test.ts`):** Verify seeded input-shape generation, operation counting, head-to-head race rankings across input shapes, and count/duration formatting.
 
 ```bash
 npm test           # run the test suite
